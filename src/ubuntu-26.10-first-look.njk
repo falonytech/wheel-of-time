@@ -1,0 +1,73 @@
+---
+layout: layouts/base.njk
+title: "Ubuntu 26.10 First Thoughts — Demoted Society"
+permalink: ubuntu-26.10-first-look.html
+---
+
+{% set shots = [
+    { slug: "desktop", label: "Desktop" },
+    { slug: "task-overview", label: "Task Overview" },
+    { slug: "application-menu", label: "Application Menu" },
+    { slug: "files", label: "Files" },
+    { slug: "notification-menu", label: "Notification Menu" },
+    { slug: "system-menu", label: "System Menu" }
+] %}
+
+<section class="blog_content">
+    <div class="blog_content-article">
+        <h1 class="blog_content-title">Ubuntu 26.10 First Thoughts</h1>
+        <h3 class="blog_content-date">December 16, 2026</h3>
+
+        <p class="blog_content-p">After an extended foray into the world of Fedora KDE, I am back on Ubuntu and just upgraded my ThinkPad to the latest version, 26.10. I had been running 26.04 LTS for quite a while and wasn't even able to upgrade to 26.10 until today, once Canonical finally released the upgrade path. Here are some of my thoughts comparing the two versions, along with the reasons why I switched back.</p>
+
+        <h3>Why Did I Switch?</h3>
+        <p class="blog_content-p">I moved to Fedora KDE a while back when I was getting tired of Canonical and Ubuntu pushing a Snap-first approach. It’s not that I hate Snaps, just that they were being pushed hard. Snaps were the default way to install applications and it was becoming work to install .deb versions. I decided to give Fedora a try and took the time to get everything set up just right. However, I started running into problems the more I leaned into using AI tools. Cursor didn't have a good native application and took extra work to get running. Then Msty was also a hassle, requiring an AppImage. As I continued using Fedora and found that native support for Claude wasn't there either, I started to get frustrated. A little research showed that Ubuntu had great support for all of these tools, either as Snaps or as .deb packages. On top of that, I was already running Ubuntu Server for my AI box.</p>
+        <p class="blog_content-p">In short, I just got tired of fighting to get applications working. In the past, I probably would have risen to the challenge, but now that I am married with three children, I simply don't have the time to tinker—and what tinkering time I do have goes toward my AI server and self-hosting a Samba server. I want to use Linux, but I just want it to work without the struggle.</p>
+        <p class="blog_content-p">As for why I switched back to GNOME instead of Kubuntu: GNOME is the standard, and I like the way it looks and functions. I am very used to the keyboard shortcuts and hitting the Super key for the task overview. With KDE, I find myself spending too much time trying to make it behave like GNOME, and I get tired of the Windows-style taskbar at the bottom. GNOME feels distinct from both macOS and Windows, so it actually feels like I’m using something different, and muscle memory is a tough hurdle to get past. I don't want to spend my time tweaking KDE settings just to recreate the desktop environment I am already comfortable with.</p>
+
+        <h3>What’s New</h3>
+        <p class="blog_content-p">Below is a list of the major upgrades, and I’ll include a link to the official blog post that details everything in depth. Of note are the updates to GNOME 51 and Linux Kernel 7.3, as well as a near-total replacement of the core utilities with Rust-based alternatives. While there has been some controversy and resistance surrounding that transition, as long as things work, I'm not concerned. I won't get too hung up on all the under-the-hood changes, since none of them really alter how I think about or use the system.</p>
+        <ul class="blog_content-ol">
+            <li>All-Rust Core Utilities (uutils)</li>
+            <li>Smaller UEFI Secure Boot Path</li>
+            <li>Expanded TPM-Backed Full Disk Encryption</li>
+            <li>Post-Quantum Cryptography and OpenSSL 4.x</li>
+            <li>Linux Kernel 7.3</li>
+            <li>32-Bit Host Builds Dropped</li>
+            <li>Samba 4.24.7 and Virtualization Security Updates</li>
+            <li>GNOME 51</li>
+            <li>Local Speech-to-Text Preview (Myna)</li>
+            <li>App Center Refinements and Opt-In 26.04 LTS Upgrade Path</li>
+        </ul>
+        <p class="blog_content-p"><a href="https://documentation.ubuntu.com/release-notes/26.10/" target="_blank" rel="noopener">Ubuntu 26.10 Release Notes</a></p>
+
+        <h3>26.04 vs. 26.10</h3>
+        <p class="blog_content-p">Often, I like to upgrade to the latest release on my laptop so I can get the newest kernel and the latest version of the GNOME desktop. There are usually a few new features I like and improvements I can appreciate. Not so much this time. I’ll share some side-by-side screenshots below, but largely, this desktop is very mature and very little has visibly changed between the two versions.</p>
+        <p class="blog_content-p">I did notice that there are more icons per page in the application grid—enough that my apps fit on a single screen instead of spilling onto a second page, which I appreciate. Other than that, practically nothing stands out. Many customizations still require GNOME Tweaks, and I installed the default GNOME Software app so I could easily handle .deb packages, since Ubuntu’s App Center focuses on Snaps.</p>
+        <p class="blog_content-p">I’m not exactly disappointed by the lack of major changes—aside from the new wallpapers, which are actually very nice—though it does mean I easily could have stayed on the LTS release longer. Still, that's in the past. Below are a few screenshots so you can compare the two side by side.</p>
+
+        <div class="compare-carousel" data-compare-carousel tabindex="0" aria-roledescription="carousel" aria-label="Ubuntu 26.04 vs. 26.10 screenshots">
+            {% for shot in shots %}
+            <div class="compare-slide{% if loop.first %} is-active{% endif %}" data-label="{{ shot.label }}"{% if not loop.first %} hidden{% endif %}>
+                <figure class="compare-shot">
+                    <img src="images/tech/ubuntu-26.10/ubuntu-26.04-{{ shot.slug }}.png" alt="Ubuntu 26.04 {{ shot.label }}" class="compare-zoomable" loading="lazy">
+                    <figcaption>Ubuntu 26.04</figcaption>
+                </figure>
+                <figure class="compare-shot">
+                    <img src="images/tech/ubuntu-26.10/ubuntu-26.10-{{ shot.slug }}.png" alt="Ubuntu 26.10 {{ shot.label }}" class="compare-zoomable" loading="lazy">
+                    <figcaption>Ubuntu 26.10</figcaption>
+                </figure>
+            </div>
+            {% endfor %}
+            <div class="compare-controls">
+                <button type="button" class="compare-btn" data-compare-prev aria-label="Previous screenshot pair">&#8249;</button>
+                <span class="compare-label" aria-live="polite"></span>
+                <button type="button" class="compare-btn" data-compare-next aria-label="Next screenshot pair">&#8250;</button>
+            </div>
+            <p class="compare-hint">Click any screenshot to enlarge it, and click again to close.</p>
+        </div>
+
+        <h3>Conclusion</h3>
+        <p class="blog_content-p">I have used Ubuntu since the Warty Warthog days, and for most of that time, I ran either GNOME or Unity. Sure, I’ve distro-hopped plenty over the years—trying Fedora, Arch, Manjaro, Mint, Pop!_OS, and many others. I’ve also cycled through countless desktop environments, from vanilla GNOME and KDE to Cinnamon, COSMIC, Budgie, Unity, MATE, and Xfce. Yet I always come back to the default Ubuntu desktop—now GNOME, with its top bar and dock on the left. For me, it feels like home on Linux, and its compatibility and software support—especially with both Snaps and .deb packages—make it hard to stick with anything else. I can’t promise I won’t try wandering off again someday, but for now, I’m back.</p>
+    </div>
+</section>

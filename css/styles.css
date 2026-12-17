@@ -524,3 +524,96 @@ a:hover { color: #eb8c20;}
     /* Make blog content margins/padding friendlier on phones */
     .blog_content { margin-top: 1rem; padding-bottom: 2rem; }
 }
+
+/* Side-by-side screenshot comparison carousel (e.g. ubuntu-26.10-first-look) */
+.compare-carousel {
+    margin: 25px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 8px;
+    outline: none;
+}
+.compare-carousel:focus-visible { box-shadow: 0 0 0 2px var(--orange); }
+.compare-slide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.compare-slide[hidden] { display: none; }
+.compare-shot { margin: 0; text-align: center; }
+.compare-shot img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    cursor: zoom-in;
+}
+.compare-shot figcaption {
+    margin-top: 6px;
+    font-family: var(--roboto);
+    font-size: 0.9rem;
+    color: var(--dark-grey);
+}
+.compare-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 12px;
+}
+.compare-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: var(--dark-grey);
+    color: var(--white);
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.compare-btn:hover, .compare-btn:focus-visible { background: var(--orange); }
+.compare-label {
+    min-width: 200px;
+    text-align: center;
+    font-family: var(--roboto);
+    font-weight: 600;
+    color: var(--dark-grey);
+}
+.compare-hint {
+    margin: 8px 0 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--light-grey);
+}
+@media (max-width: 700px) {
+    .compare-slide { grid-template-columns: 1fr; }
+}
+
+/* Click-to-zoom overlay */
+.zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2vh 2vw;
+    background: rgba(0, 0, 0, 0.88);
+    cursor: zoom-out;
+}
+.zoom-overlay[hidden] { display: none; }
+.zoom-overlay img {
+    max-width: 96vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 4px;
+}
+.zoom-overlay-caption {
+    margin-top: 10px;
+    color: var(--white);
+    font-family: var(--roboto);
+}
+body.zoom-open { overflow: hidden; }
